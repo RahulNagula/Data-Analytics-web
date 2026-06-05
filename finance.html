@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <script>window.location.replace("index.html#finance");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Market Allocations & Sharpe Simulator | Case Study</title>
+    <meta name="description" content="Asset risk diversification metrics utilizing standard deviation volatility calculators and dynamic Sharpe Frontiers.">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN for stunning animations and layouts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">D</div>
+                    <div class="logo-text">
+                        <h1>Analyst Hub</h1>
+                        <p>Portfolio Dashboard</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-container">
+                    <ul class="nav-links">
+                        <li class="nav-item" id="nav-home">
+                            <a href="index.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                <span>Overview Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-retail">
+                            <a href="retail.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                <span>Retail RFM Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-product">
+                            <a href="product.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <span>Product Cohorts</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active" id="nav-finance">
+                            <a href="finance.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Financial Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-sandbox">
+                            <a href="sandbox.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span>CSV EDA Sandbox</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span class="theme-toggle-label">Dark Theme</span>
+                    <label class="theme-switch" for="theme-toggle-btn">
+                        <input type="checkbox" id="theme-toggle-btn" checked>
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="user-profile-badge">
+                    <div class="user-avatar">DA</div>
+                    <div class="user-info">
+                        <h4>Aspiring Analyst</h4>
+                        <p>SQL & Python Focus</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW CONTENT FRAME -->
+        <main class="main-content">
+            
+            <!-- Top Status Bar -->
+            <header class="top-nav">
+                <div class="search-bar-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Explore portfolio components..." id="portfolio-search-id" disabled style="opacity: 0.5; cursor: not-allowed;">
+                </div>
+                
+                <div class="top-metrics-container">
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator"></div>
+                        <span class="top-metric-text">Python, SQL, R</span>
+                        <span class="top-metric-label">Analyst Stack</span>
+                    </div>
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator" style="background-color: var(--accent-secondary); box-shadow: 0 0 8px var(--accent-secondary);"></div>
+                        <span class="top-metric-text" id="active-cases-count">3 Live Cases</span>
+                        <span class="top-metric-label">Interactive Studies</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Interactive Workspace Viewports -->
+            <div class="viewport-container">
+
+                <!-- 📉 FINANCIAL VIEW -->
+                <section class="viewport-tab active" id="view-finance">
+                    
+                    <!-- STAR CASE BRIEF BANNER -->
+                    <div class="star-brief-card" id="finance-star-brief">
+                        <div class="star-brief-header">
+                            <div class="star-brief-title-wrapper">
+                                <span class="star-badge">STAR Case Study</span>
+                                <h3>Investment Portfolio: Asset Risk & Volatility Simulation Brief</h3>
+                            </div>
+                            <svg class="star-brief-toggle-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="star-brief-body">
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-coral);">S - Situation</span>
+                                <p class="star-col-desc">Unbalanced asset holdings left investment funds highly exposed to market shocks and excessive systematic risk during corrections.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: hsl(35, 90%, 60%);">T - Task</span>
+                                <p class="star-col-desc">Calculate rolling Standard Deviation (volatility) and construct asset allocation models to optimize risk-adjusted returns (Sharpe Ratio).</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-primary);">A - Action</span>
+                                <p class="star-col-desc">Programmed historical asset prices, computed SMA indicator crossovers, and generated a 40-point dynamic risk-return scatter frontier in JS.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-teal);">R - Result</span>
+                                <p class="star-col-desc">Identified the optimal Sharpe allocation (40% Tech / 45% Energy / 15% Crypto) offering defensive diversification protections.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-panel" style="gap: 32px;">
+                        <div class="filter-group" style="flex-grow: 1;">
+                            <label>Tech Allocation (TECH_GIANT)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="finance-tech-slider" min="0" max="100" value="40" step="5">
+                                </div>
+                                <span class="slider-val" id="finance-tech-val">40%</span>
+                            </div>
+                        </div>
+                        <div class="filter-group" style="flex-grow: 1;">
+                            <label>Utility Core (ENERGY_CORP)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="finance-energy-slider" min="0" max="100" value="40" step="5">
+                                </div>
+                                <span class="slider-val" id="finance-energy-val">40%</span>
+                            </div>
+                        </div>
+                        <div class="filter-group" style="flex-grow: 1;">
+                            <label>High Volatility (CRYPTO_INDEX)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="finance-crypto-slider" min="0" max="100" value="20" step="5">
+                                </div>
+                                <span class="slider-val" id="finance-crypto-val">20%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert-panel" id="finance-allocation-warning" style="display:none;">
+                        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span>Warning: Asset allocations must sum to exactly **100%**! Current sum: <strong id="finance-allocation-sum-label">100%</strong>. Adjusting allocations to balance the portfolio...</span>
+                    </div>
+
+                    <!-- Portfolio KPIs -->
+                    <div class="dashboard-grid">
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-primary)" data-tooltip="Compound annual growth expectation, weighted across active asset configurations.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Annualized Return (Exp) <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-primary)"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-return">0.00%</div>
+                            <div class="kpi-subtext">Based on drift estimates</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-coral)" data-tooltip="Expected standard deviation of annual returns, representing market variance and uncertainty.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Portfolio Volatility (SD) <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-coral)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-vol">0.00%</div>
+                            <div class="kpi-subtext">Annualized Standard Dev</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-teal)" data-tooltip="Sharpe Ratio: Evaluates excess return per unit of volatility: (Return - 4% risk-free rate) / Volatility. Targets &gt; 1.0.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Sharpe Performance Ratio <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-teal)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-sharpe">0.00</div>
+                            <div class="kpi-subtext">Assuming Risk-Free Rate = 4.0%</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-secondary)" data-tooltip="Overall risk rating determined by annualized portfolio standard deviation brackets.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Aggregate Risk Profile <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-secondary)"><svg viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-risk">Moderate</div>
+                            <div class="kpi-subtext">Asset weight allocation based</div>
+                        </div>
+                    </div>
+
+                    <!-- Market layouts -->
+                    <div class="dashboard-layout-main">
+                        <div class="dashboard-charts-panel">
+                            <!-- Stock Trend Card -->
+                            <div class="chart-card" style="height: 380px;">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Stock Price Performance Analysis & Moving Averages (SMA)</span>
+                                    <select id="finance-asset-selector" class="filter-select" style="min-width: 140px; padding: 4px 10px;">
+                                        <option value="TECH_GIANT">TECH_GIANT Price</option>
+                                        <option value="ENERGY_CORP">ENERGY_CORP Price</option>
+                                        <option value="CRYPTO_INDEX">CRYPTO_INDEX Price</option>
+                                    </select>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="finance-stock-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="chart-card" style="height: 380px;">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Simulated Risk-Reward Allocation Frontier Matrix</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="finance-frontier-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="insights-sidebar">
+                            <div class="insights-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 22v-6M9 12l3-3 3 3M4 16l4-4 4 4 4-4 4 4"></path></svg>
+                                <h3>Market Risk Analyst Memo</h3>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-primary)">
+                                <h4 class="insight-point-title">SMA Trend Analysis</h4>
+                                <p class="insight-point-desc">By selecting assets above, we visualize 20-day (SMA20) and 50-day (SMA50) trend lines. Clear crossovers (e.g. SMA20 passing SMA50) indicate tactical trade thresholds.</p>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-coral)">
+                                <h4 class="insight-point-title">Diversification Protection</h4>
+                                <p class="insight-point-desc">Although `CRYPTO_INDEX` offers high returns, allocating over 30% generates outsized portfolio volatility. Allocating 40% to stable `ENERGY_CORP` cushions extreme market pullbacks.</p>
+                            </div>
+
+                            <div class="insight-point" style="--accent-color: var(--accent-teal)">
+                                <h4 class="insight-point-title">Optimal Sharpe Simulation</h4>
+                                <p class="insight-point-desc">Our risk-reward scatter matrix shows simulated allocations. The portfolio reaches an optimal Sharpe Ratio near **40% Tech / 45% Energy / 15% Crypto**, maximizing return while minimizing variance.</p>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Application Script Logic -->
+    <script src="data.js"></script>
+    <script src="app-common.js"></script>
+    <script src="app-finance.js"></script>
+</body>
+</html>

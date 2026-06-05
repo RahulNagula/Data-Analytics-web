@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <script>window.location.replace("index.html#retail");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Customer RFM Segmentation | Case Study</title>
+    <meta name="description" content="E-commerce buyer behavior analysis utilizing RFM scoring matrices and visual customer value clustering.">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN for stunning animations and layouts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">D</div>
+                    <div class="logo-text">
+                        <h1>Analyst Hub</h1>
+                        <p>Portfolio Dashboard</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-container">
+                    <ul class="nav-links">
+                        <li class="nav-item" id="nav-home">
+                            <a href="index.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                <span>Overview Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active" id="nav-retail">
+                            <a href="retail.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                <span>Retail RFM Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-product">
+                            <a href="product.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <span>Product Cohorts</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-finance">
+                            <a href="finance.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Financial Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-sandbox">
+                            <a href="sandbox.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span>CSV EDA Sandbox</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span class="theme-toggle-label">Dark Theme</span>
+                    <label class="theme-switch" for="theme-toggle-btn">
+                        <input type="checkbox" id="theme-toggle-btn" checked>
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="user-profile-badge">
+                    <div class="user-avatar">DA</div>
+                    <div class="user-info">
+                        <h4>Aspiring Analyst</h4>
+                        <p>SQL & Python Focus</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW CONTENT FRAME -->
+        <main class="main-content">
+            
+            <!-- Top Status Bar -->
+            <header class="top-nav">
+                <div class="search-bar-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Explore portfolio components..." id="portfolio-search-id" disabled style="opacity: 0.5; cursor: not-allowed;">
+                </div>
+                
+                <div class="top-metrics-container">
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator"></div>
+                        <span class="top-metric-text">Python, SQL, R</span>
+                        <span class="top-metric-label">Analyst Stack</span>
+                    </div>
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator" style="background-color: var(--accent-secondary); box-shadow: 0 0 8px var(--accent-secondary);"></div>
+                        <span class="top-metric-text" id="active-cases-count">3 Live Cases</span>
+                        <span class="top-metric-label">Interactive Studies</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Interactive Workspace Viewports -->
+            <div class="viewport-container">
+
+                <!-- 📊 RETAIL CASE STUDY VIEW -->
+                <section class="viewport-tab active" id="view-retail">
+                    
+                    <!-- STAR CASE BRIEF BANNER -->
+                    <div class="star-brief-card" id="retail-star-brief">
+                        <div class="star-brief-header">
+                            <div class="star-brief-title-wrapper">
+                                <span class="star-badge">STAR Case Study</span>
+                                <h3>Retail Operations: Customer RFM Segmentation Brief</h3>
+                            </div>
+                            <svg class="star-brief-toggle-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="star-brief-body">
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-coral);">S - Situation</span>
+                                <p class="star-col-desc">Hiring campaigns were suffering from blind generic promotions, leading to high marketing budget waste and declining customer retention rates.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: hsl(35, 90%, 60%);">T - Task</span>
+                                <p class="star-col-desc">Group customers programmatically based on active purchase behavior metrics to target marketing spend and maximize ROI.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-primary);">A - Action</span>
+                                <p class="star-col-desc">Engineered an interactive RFM (Recency, Frequency, Monetary) quintile score matrix in JS, clustering transactional histories into defined customer profiles.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-teal);">R - Result</span>
+                                <p class="star-col-desc">Discovered that "Champions" account for 20% of users but drive 48% of sales. Generated targeted marketing strategies for slipping cohorts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-panel">
+                        <div class="filter-group">
+                            <label for="retail-region-filter">Filter Region</label>
+                            <select id="retail-region-filter" class="filter-select">
+                                <option value="ALL">Global (All Regions)</option>
+                                <option value="North America">North America</option>
+                                <option value="Europe">Europe</option>
+                                <option value="Asia-Pacific">Asia-Pacific</option>
+                                <option value="Latin America">Latin America</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="retail-category-filter">Product Focus</label>
+                            <select id="retail-category-filter" class="filter-select">
+                                <option value="ALL">All Categories</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Apparel">Apparel</option>
+                                <option value="Home & Kitchen">Home & Kitchen</option>
+                                <option value="Books">Books</option>
+                                <option value="Beauty">Beauty</option>
+                            </select>
+                        </div>
+                        <div style="flex-grow: 1;"></div>
+                        <div class="filter-group">
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active Filters Status</span>
+                            <span style="font-size: 0.85rem; font-weight: 800; color: var(--accent-primary);" id="retail-filter-count-label">Showing 100 Transactions</span>
+                        </div>
+                    </div>
+
+                    <!-- Retail KPI Grid -->
+                    <div class="dashboard-grid">
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-primary)" data-tooltip="Aggregate monetary revenue of all transaction records within selected filter parameters.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Total Revenue <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-primary)"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="10" x2="12" y2="10"></line></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-rev">$0.00</div>
+                            <div class="kpi-subtext"><span class="trend-indicator up">▲ 12.4%</span> vs Target Q1</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-secondary)" data-tooltip="Distinct count of unique customer IDs present in filtered datasets.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Active Customers <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-secondary)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-cust">0</div>
+                            <div class="kpi-subtext">Segmented Accounts</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-teal)" data-tooltip="Average Order Value (AOV): Calculated as Total Revenue / Total Order Frequency. Measures spending size.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Average Ticket (AOV) <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-teal)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-aov">$0.00</div>
+                            <div class="kpi-subtext"><span class="trend-indicator up">▲ 4.8%</span> month-on-month</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-coral)" data-tooltip="Mean transaction frequency rate per customer annually. Indicates customer loyalty.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Avg Order Frequency <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-coral)"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-freq">0.0</div>
+                            <div class="kpi-subtext">Annual Orders / Cust</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts & Insights Division -->
+                    <div class="dashboard-layout-main">
+                        <div class="dashboard-charts-panel">
+                            <div class="chart-card">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Customer Segmentation & Loyalty Categories (RFM)</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="retail-segmentation-chart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Transaction Frequency vs Purchase Value Matrix</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="retail-frequency-monetary-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <aside class="insights-sidebar">
+                            <div class="insights-header">
+                                <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                                <h3>Executive Brief: Retail Segmentation</h3>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-primary)">
+                                <h4 class="insight-point-title">RFM Model Methodology</h4>
+                                <p class="insight-point-desc">Determined quintile scoring (1-5 scales) across **Recency** (days since last purchase), **Frequency** (total purchases), and **Monetary** (aggregate spend) parameters. Customer records are clustered based on these parameters.</p>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-teal)">
+                                <h4 class="insight-point-title">Critical Insight: Champions Group</h4>
+                                <p class="insight-point-desc">"Champions" account for 20% of the customer base but drive over 48% of cumulative revenue. Proposing a premium reward structure to defend this crucial cohort from churn.</p>
+                            </div>
+
+                            <div class="insight-point" style="--accent-color: var(--accent-coral)">
+                                <h4 class="insight-point-title">Marketing Strategy Suggestion</h4>
+                                <p class="insight-point-desc">Customers identified in the **"At Risk"** cohort (low recency score, historically high spend) should be auto-targeted with personalized re-engagement vouchers to recover historical customer value.</p>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- Customer Detail Grid -->
+                    <div class="table-card">
+                        <h3>Segmented Customer Accounts Register</h3>
+                        <div class="table-wrapper">
+                            <table class="custom-table" id="retail-table-id">
+                                <thead>
+                                    <tr>
+                                        <th>Customer ID</th>
+                                        <th>Region</th>
+                                        <th>Total Purchase Value</th>
+                                        <th>Total Purchases</th>
+                                        <th>Last Order Date</th>
+                                        <th>R-F-M Score</th>
+                                        <th>Assigned Segment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Population in app-retail.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Application Script Logic -->
+    <script src="data.js"></script>
+    <script src="app-common.js"></script>
+    <script src="app-retail.js"></script>
+</body>
+</html>

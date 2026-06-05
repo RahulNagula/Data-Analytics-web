@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyst Hub | Enterprise Data Intelligence Consulting</title>
+    <meta name="description" content="Premium data intelligence agency providing customer RFM segmentation, SaaS cohorts, investment frontiers, and custom exploratory sandboxes.">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="style.css?v=1.0.1">
+    <!-- Chart.js CDN for stunning animations and layouts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">A</div>
+                    <div class="logo-text">
+                        <h1>Analyst Hub</h1>
+                        <p>BI Consulting</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-container" style="position: relative;">
+                    <!-- Gliding active nav highlight element -->
+                    <div class="nav-glider" id="sidebar-nav-glider"></div>
+                    <ul class="nav-links">
+                        <li class="nav-item active" id="nav-home">
+                            <a href="#home" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                <span>Overview Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-services">
+                            <a href="#services" class="nav-link">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                                <span>Our Services</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-retail">
+                            <a href="#retail" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                <span>Retail RFM Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-product">
+                            <a href="#product" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <span>Product Cohorts</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-finance">
+                            <a href="#finance" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Financial Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-sandbox">
+                            <a href="#sandbox" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span>CSV EDA Sandbox</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-contact">
+                            <a href="#contact" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Inquire & Consult</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span class="theme-toggle-label">Dark Theme</span>
+                    <label class="theme-switch" for="theme-toggle-btn">
+                        <input type="checkbox" id="theme-toggle-btn" checked>
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="user-profile-badge">
+                    <div class="user-avatar">AH</div>
+                    <div class="user-info">
+                        <h4>Analyst Hub</h4>
+                        <p>Intelligence Agency</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW CONTENT FRAME -->
+        <main class="main-content">
+            
+            <!-- Top Status Bar -->
+            <header class="top-nav">
+                <div class="search-bar-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Explore database components..." id="portfolio-search-id" disabled style="opacity: 0.5; cursor: not-allowed;">
+                </div>
+                
+                <div class="top-metrics-container">
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator"></div>
+                        <span class="top-metric-text">Python, SQL, R</span>
+                        <span class="top-metric-label">Analyst Stack</span>
+                    </div>
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator" style="background-color: var(--accent-secondary); box-shadow: 0 0 8px var(--accent-secondary);"></div>
+                        <span class="top-metric-text" id="active-cases-count">4 Live Solutions</span>
+                        <span class="top-metric-label">Interactive Studies</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Interactive Workspace Viewports -->
+            <div class="viewport-container">
+
+                <!-- 🏠 OVERVIEW HOME -->
+                <section class="viewport-tab active" id="view-home">
+                    <div class="profile-hero">
+                        <div class="hero-content">
+                            <span class="hero-subtitle">BI & Data Science Consulting Partners</span>
+                            <h2 class="hero-title">Custom <span>Interactive Systems</span> Built for E-commerce, SaaS, & Finance</h2>
+                            <p class="hero-desc">We aggregate raw transactional databases, engineer diagnostic modeling frameworks, and compile real-time performance indicators to drive business expansion. Explore our live solutions or partner cases below.</p>
+                            <div class="hero-ctas">
+                                <button class="btn btn-primary" id="btn-explore-services">View Our Services</button>
+                                <button class="btn btn-secondary" id="btn-explore-retail">Explore Retail Case</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Stats Cards -->
+                    <div class="dashboard-grid" style="margin-top: 12px;">
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-primary)">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Data Managed</span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-primary)"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                            </div>
+                            <h3 style="margin-bottom: 8px;">12M+ Datapoints</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">Active daily telemetry, database segments, and customer transactions processed for clients.</p>
+                        </div>
+                        
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-teal)">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Dashboards Built</span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-teal)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg></div>
+                            </div>
+                            <h3 style="margin-bottom: 8px;">40+ Live Engines</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">Custom visual analytics portals engineered and deployed across secure client networks.</p>
+                        </div>
+
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-secondary)">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Client Satisfaction</span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-secondary)"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                            </div>
+                            <h3 style="margin-bottom: 8px;">98% NPS Retainer</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">Unmatched partner rating verified by automated monthly diagnostics and net promoter feedback.</p>
+                        </div>
+                    </div>
+
+                    <!-- Skills Matrix -->
+                    <div class="skills-card">
+                        <h3>Technical Skills & Analytical Competencies</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Dynamic breakdown of self-assessed capabilities validated by the projects in this showcase.</p>
+                        <div class="skills-grid">
+                            <div class="skill-progress-card">
+                                <div class="skill-info">
+                                    <span class="skill-name">SQL (Aggregations, Joins, CTEs)</span>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-bar" id="bar-sql"></div></div>
+                            </div>
+                            <div class="skill-progress-card">
+                                <div class="skill-info">
+                                    <span class="skill-name">Python (Pandas, Numpy, Scikit-learn)</span>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-bar" id="bar-python"></div></div>
+                            </div>
+                            <div class="skill-progress-card">
+                                <div class="skill-info">
+                                    <span class="skill-name">Tableau & PowerBI (Data Modeling)</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-bar" id="bar-bi"></div></div>
+                            </div>
+                            <div class="skill-progress-card">
+                                <div class="skill-info">
+                                    <span class="skill-name">Statistical Methods & A/B Testing</span>
+                                    <span class="skill-percentage">75%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-bar" id="bar-stats"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Previews -->
+                    <div class="dashboard-grid">
+                        <div class="kpi-card" style="cursor: pointer; --accent-gradient: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary))" id="card-link-retail">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Retail Analytics</span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-primary)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+                            </div>
+                            <h3 style="margin-bottom: 8px;">RFM Customer Segmentation</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">Classifying customer behavior quintiles to optimize marketing and drive business conversion rates.</p>
+                        </div>
+                        
+                        <div class="kpi-card" style="cursor: pointer; --accent-gradient: linear-gradient(to bottom, var(--accent-teal), var(--accent-primary))" id="card-link-product">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Product Operations</span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-teal)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+                            </div>
+                            <h3 style="margin-bottom: 8px;">Cohort Retention Matrix</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">Mapping user retention decay maps alongside LTV and CAC unit economics simulators.</p>
+                        </div>
+
+                        <div class="kpi-card" style="cursor: pointer; --accent-gradient: linear-gradient(to bottom, var(--accent-coral), var(--accent-secondary))" id="card-link-finance">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Investment Analysis</span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-coral)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                            </div>
+                            <h3 style="margin-bottom: 8px;">Volatility & Sharpe Simulator</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">Overlaying simple moving averages and modeling optimal asset weights for maximum risk-adjusted return.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 💼 SERVICES VIEW -->
+                <section class="viewport-tab" id="view-services">
+                    <div class="profile-hero" style="background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.08), rgba(var(--accent-secondary-rgb), 0.04));">
+                        <div class="hero-content" style="max-width: 100%;">
+                            <span class="hero-subtitle">Business Solutions & Data Products</span>
+                            <h2 class="hero-title">Enterprise <span>Data Intelligence</span> & Consulting Services</h2>
+                            <p class="hero-desc">We design, build, and deploy custom analytical engines and interactive dashboards that translate raw data streams into high-impact business decisions. Explore our core services below.</p>
+                        </div>
+                    </div>
+
+                    <!-- Services Grid -->
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon-wrapper" style="--service-color: var(--accent-coral)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            </div>
+                            <h3>Customer RFM Segmentation</h3>
+                            <p>Programmatic clustering of transaction logs to optimize marketing campaigns, target Slipping customers, and protect Champions cohorts.</p>
+                            <div class="service-stat">
+                                <span class="service-stat-num">48%</span>
+                                <span class="service-stat-label">Sales driven by top quintile</span>
+                            </div>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="service-icon-wrapper" style="--service-color: var(--accent-teal)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                            <h3>Cohort Retention & Economics</h3>
+                            <p>Cohort retention heatmaps and contribution payback solvers to optimize LTV, CAC payback thresholds, and SaaS unit economics.</p>
+                            <div class="service-stat">
+                                <span class="service-stat-num">7.2x</span>
+                                <span class="service-stat-label">Average LTV:CAC simulated ROI</span>
+                            </div>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="service-icon-wrapper" style="--service-color: var(--accent-primary)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <h3>Portfolio Risk & Volatility</h3>
+                            <p>Dynamic standard deviation calculators, SMA crossovers, and Markowitz risk-return efficient frontiers for optimal capital asset allocation.</p>
+                            <div class="service-stat">
+                                <span class="service-stat-num">1.82</span>
+                                <span class="service-stat-label">Optimal Sharpe Ratio Frontier Peak</span>
+                            </div>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="service-icon-wrapper" style="--service-color: var(--accent-secondary)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            </div>
+                            <h3>Exploratory Data Systems (EDA)</h3>
+                            <p>Bespoke browser sandboxes ingesting raw enterprise CSV files, delivering automated statistical briefs and correlation matrices.</p>
+                            <div class="service-stat">
+                                <span class="service-stat-num">&lt; 1s</span>
+                                <span class="service-stat-label">Instant local parsing & plotting</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Client Testimonials & Team -->
+                    <div class="dashboard-layout-main" style="margin-top: 12px;">
+                        <div class="dashboard-charts-panel">
+                            <div class="table-card">
+                                <h3>Enterprise Solutions Comparison Matrix</h3>
+                                <div class="table-wrapper">
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Capability</th>
+                                                <th>Basic Portfolio Demos</th>
+                                                <th>Enterprise Agency Retainer</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="font-weight:700; color:var(--accent-primary);">Data Storage Limit</td>
+                                                <td>Up to 5MB sheets</td>
+                                                <td>Unlimited Data Warehouses (Snowflake, BigQuery)</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight:700; color:var(--accent-primary);">Model Training & Compute</td>
+                                                <td>Local Client-side JS</td>
+                                                <td>Cloud-native Python (Scikit-Learn, PyTorch, DBT)</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight:700; color:var(--accent-primary);">Updates & Refreshes</td>
+                                                <td>Manual uploads</td>
+                                                <td>Automated hourly DAG cron triggers (Airflow)</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight:700; color:var(--accent-primary);">Support SLA</td>
+                                                <td>Community & self-serve</td>
+                                                <td>24/7 dedicated support engineers & Slack integrations</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="insights-sidebar">
+                            <div class="insights-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                                <h3>Client Partnerships</h3>
+                            </div>
+                            <div class="insight-point" style="--accent-color: var(--accent-teal);">
+                                <p class="insight-point-desc" style="font-style: italic;">"Analyst Hub transformed our e-commerce campaigns. The RFM segmentation dashboard cut our marketing budget waste by 35% in the first quarter."</p>
+                                <h4 class="insight-point-title" style="margin-top: 6px; font-size: 0.72rem;">— Sarah Jenkins, VP Growth @ Retail Brands</h4>
+                            </div>
+                            <div class="insight-point" style="--accent-color: var(--accent-secondary);">
+                                <p class="insight-point-desc" style="font-style: italic;">"The cohort simulator is indispensable. We model all pricing changes through their margin payback matrices before deploying to production."</p>
+                                <h4 class="insight-point-title" style="margin-top: 6px; font-size: 0.72rem;">— David Miller, CFO @ SaaS Ventures</h4>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- 📊 RETAIL CASE STUDY VIEW -->
+                <section class="viewport-tab" id="view-retail">
+                    <!-- STAR CASE BRIEF BANNER -->
+                    <div class="star-brief-card" id="retail-star-brief">
+                        <div class="star-brief-header">
+                            <div class="star-brief-title-wrapper">
+                                <span class="star-badge">STAR Case Study</span>
+                                <h3>Retail Operations: Customer RFM Segmentation Brief</h3>
+                            </div>
+                            <svg class="star-brief-toggle-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="star-brief-body">
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-coral);">S - Situation</span>
+                                <p class="star-col-desc">Hiring campaigns were suffering from blind generic promotions, leading to high marketing budget waste and declining customer retention rates.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: hsl(35, 90%, 60%);">T - Task</span>
+                                <p class="star-col-desc">Group customers programmatically based on active purchase behavior metrics to target marketing spend and maximize ROI.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-primary);">A - Action</span>
+                                <p class="star-col-desc">Engineered an interactive RFM (Recency, Frequency, Monetary) quintile score matrix in JS, clustering transactional histories into defined customer profiles.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-teal);">R - Result</span>
+                                <p class="star-col-desc">Discovered that "Champions" account for 20% of users but drive 48% of sales. Generated targeted marketing strategies for slipping cohorts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-panel">
+                        <div class="filter-group">
+                            <label for="retail-region-filter">Filter Region</label>
+                            <select id="retail-region-filter" class="filter-select">
+                                <option value="ALL">Global (All Regions)</option>
+                                <option value="North America">North America</option>
+                                <option value="Europe">Europe</option>
+                                <option value="Asia-Pacific">Asia-Pacific</option>
+                                <option value="Latin America">Latin America</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="retail-category-filter">Product Focus</label>
+                            <select id="retail-category-filter" class="filter-select">
+                                <option value="ALL">All Categories</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Apparel">Apparel</option>
+                                <option value="Home & Kitchen">Home & Kitchen</option>
+                                <option value="Books">Books</option>
+                                <option value="Beauty">Beauty</option>
+                            </select>
+                        </div>
+                        <div style="flex-grow: 1;"></div>
+                        <div class="filter-group">
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active Filters Status</span>
+                            <span style="font-size: 0.85rem; font-weight: 800; color: var(--accent-primary);" id="retail-filter-count-label">Showing 100 Transactions</span>
+                        </div>
+                    </div>
+
+                    <!-- Retail KPI Grid -->
+                    <div class="dashboard-grid">
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-primary)" data-tooltip="Aggregate monetary revenue of all transaction records within selected filter parameters.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Total Revenue <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-primary)"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="10" x2="12" y2="10"></line></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-rev">$0.00</div>
+                            <div class="kpi-subtext"><span class="trend-indicator up">▲ 12.4%</span> vs Target Q1</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-secondary)" data-tooltip="Distinct count of unique customer IDs present in filtered datasets.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Active Customers <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-secondary)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-cust">0</div>
+                            <div class="kpi-subtext">Segmented Accounts</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-teal)" data-tooltip="Average Order Value (AOV): Calculated as Total Revenue / Total Order Frequency. Measures spending size.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Average Ticket (AOV) <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-teal)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-aov">$0.00</div>
+                            <div class="kpi-subtext"><span class="trend-indicator up">▲ 4.8%</span> month-on-month</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-coral)" data-tooltip="Mean transaction frequency rate per customer annually. Indicates customer loyalty.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Avg Order Frequency <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-coral)"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-retail-freq">0.0</div>
+                            <div class="kpi-subtext">Annual Orders / Cust</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts & Insights Division -->
+                    <div class="dashboard-layout-main">
+                        <div class="dashboard-charts-panel">
+                            <div class="chart-card">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Customer Segmentation & Loyalty Categories (RFM)</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="retail-segmentation-chart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Transaction Frequency vs Purchase Value Matrix</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="retail-frequency-monetary-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <aside class="insights-sidebar">
+                            <div class="insights-header">
+                                <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                                <h3>Executive Brief: Retail Segmentation</h3>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-primary)">
+                                <h4 class="insight-point-title">RFM Model Methodology</h4>
+                                <p class="insight-point-desc">Determined quintile scoring (1-5 scales) across **Recency** (days since last purchase), **Frequency** (total purchases), and **Monetary** (aggregate spend) parameters. Customer records are clustered based on these parameters.</p>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-teal)">
+                                <h4 class="insight-point-title">Critical Insight: Champions Group</h4>
+                                <p class="insight-point-desc">"Champions" account for 20% of the customer base but drive over 48% of cumulative revenue. Proposing a premium reward structure to defend this crucial cohort from churn.</p>
+                            </div>
+
+                            <div class="insight-point" style="--accent-color: var(--accent-coral)">
+                                <h4 class="insight-point-title">Marketing Strategy Suggestion</h4>
+                                <p class="insight-point-desc">Customers identified in the **"At Risk"** cohort (low recency score, historically high spend) should be auto-targeted with personalized re-engagement vouchers to recover historical customer value.</p>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- Customer Detail Grid -->
+                    <div class="table-card">
+                        <h3>Segmented Customer Accounts Register</h3>
+                        <div class="table-wrapper">
+                            <table class="custom-table" id="retail-table-id">
+                                <thead>
+                                    <tr>
+                                        <th>Customer ID</th>
+                                        <th>Region</th>
+                                        <th>Total Purchase Value</th>
+                                        <th>Total Purchases</th>
+                                        <th>Last Order Date</th>
+                                        <th>R-F-M Score</th>
+                                        <th>Assigned Segment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Population in app-retail.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 📈 PRODUCT COHORT RETENTION VIEW -->
+                <section class="viewport-tab" id="view-product">
+                    <!-- STAR CASE BRIEF BANNER -->
+                    <div class="star-brief-card" id="product-star-brief">
+                        <div class="star-brief-header">
+                            <div class="star-brief-title-wrapper">
+                                <span class="star-badge">STAR Case Study</span>
+                                <h3>Product Operations: User Retention Cohort Heatmap Brief</h3>
+                            </div>
+                            <svg class="star-brief-toggle-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="star-brief-body">
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-coral);">S - Situation</span>
+                                <p class="star-col-desc">SaaS product teams were chasing registration volume blindly, ignoring high subsequent churn rates which threatened aggregate company cash runway.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: hsl(35, 90%, 60%);">T - Task</span>
+                                <p class="star-col-desc">Model and visualize monthly customer retention decay cohorts, simulating lifetime economics to identify break-even CAC thresholds.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-primary);">A - Action</span>
+                                <p class="star-col-desc">Engineered an interactive 6-month cohort matrix alongside a contribution margin payback solver utilizing custom balanced CSS HSL shading.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-teal);">R - Result</span>
+                                <p class="star-col-desc">Proved that a 1% reduction in monthly churn generates 3.5x higher LTV value than a 10% reduction in customer acquisition costs.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-panel" style="gap: 24px;">
+                        <div class="filter-group" style="flex-grow: 1; min-width: 140px;">
+                            <label>SaaS Churn Rate (%)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="product-churn-slider" min="2" max="25" value="5" step="0.5">
+                                </div>
+                                <span class="slider-val" id="product-churn-val">5.0%</span>
+                            </div>
+                        </div>
+                        <div class="filter-group" style="flex-grow: 1; min-width: 140px;">
+                            <label>Acquisition Cost (CAC)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="product-cac-slider" min="30" max="300" value="100" step="5">
+                                </div>
+                                <span class="slider-val" id="product-cac-val">$100</span>
+                            </div>
+                        </div>
+                        <div class="filter-group" style="flex-grow: 1; min-width: 140px;">
+                            <label>Monthly Ticket (ARPU)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="product-arpu-slider" min="10" max="150" value="45" step="5">
+                                </div>
+                                <span class="slider-val" id="product-arpu-val">$45</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SaaS Unit Economics Grid -->
+                    <div class="dashboard-grid">
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-teal)" data-tooltip="Expectancy of customer active duration in months. Calculated as 1 / Churn Rate.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Average Cust Lifetime <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-teal)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-saas-lifetime">20.0 Months</div>
+                            <div class="kpi-subtext">1 / Monthly Churn Rate</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-primary)" data-tooltip="Lifetime Value (LTV): Total net revenue generated per user: (ARPU * Gross Margin) / Churn.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Cust Lifetime Value (LTV) <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-primary)"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-saas-ltv">$720.00</div>
+                            <div class="kpi-subtext">Gross Margin Adjusted</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-secondary)" data-tooltip="LTV to CAC Ratio. Evaluates ROI on client acquisition. Industry baseline suggests targets &gt; 3.0x.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">LTV : CAC Economic Ratio <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-secondary)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-saas-ratio">7.2x</div>
+                            <div class="kpi-subtext" id="kpi-saas-ratio-status"><span class="trend-indicator up" style="color:var(--accent-teal)">▲ EXCELLENT</span> (Target &gt; 3.0x)</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-coral)" data-tooltip="Expected months required to generate enough profit margin to recover the customer acquisition cost.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">CAC Payback Window <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-coral)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-saas-payback">2.8 Months</div>
+                            <div class="kpi-subtext">To cover acquisition cost</div>
+                        </div>
+                    </div>
+
+                    <!-- Layout: Heatmap and Break-even chart -->
+                    <div class="dashboard-layout-main">
+                        <div class="dashboard-charts-panel">
+                            <!-- Heatmap Table -->
+                            <div class="table-card">
+                                <div class="chart-card-header" style="margin-bottom: 12px;">
+                                    <span class="chart-card-title">User Cohort Retention Heatmap (%)</span>
+                                    <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted);">M0 to M5 Decay Matrix</span>
+                                </div>
+                                <div class="table-wrapper">
+                                    <table class="cohort-matrix" id="cohort-table-id">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 140px; text-align: left;">Signup Cohort</th>
+                                                <th style="width: 80px; text-align: left;">Initial Volume</th>
+                                                <th>Month 0</th>
+                                                <th>Month 1</th>
+                                                <th>Month 2</th>
+                                                <th>Month 3</th>
+                                                <th>Month 4</th>
+                                                <th>Month 5</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamic Population in app-product.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="chart-card">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Customer Contribution Margin vs CAC Payback Pathway</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="product-payback-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="insights-sidebar">
+                            <div class="insights-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <h3>Product Cohort Narrative</h3>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-teal)">
+                                <h4 class="insight-point-title">Cohort Retention Decay</h4>
+                                <p class="insight-point-desc">Our cohort data demonstrates typical product decay, with the steepest churn happening in **Month 1** (~12-18% loss). Suggesting product onboarding modifications in the critical week-one window to arrest early leakage.</p>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-primary)">
+                                <h4 class="insight-point-title">Dynamic Unit Economics</h4>
+                                <p class="insight-point-desc">By adjusting Churn, CAC, and ARPU sliders above, you can simulate break-even thresholds. Our baseline of 5% churn with $100 CAC yields a strong **7.2x LTV:CAC**, indicating room to scale marketing spend aggressively.</p>
+                            </div>
+
+                            <div class="insight-point" style="--accent-color: var(--accent-coral)">
+                                <h4 class="insight-point-title">Critical Churn Alert</h4>
+                                <p class="insight-point-desc">If monthly churn slips past **15.0%**, customer lifetime drops below **6.6 months**, collapsing LTV:CAC to unsustainable levels. Restraining churn is more economically vital than reducing customer acquisition costs.</p>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- 📉 FINANCIAL VIEW -->
+                <section class="viewport-tab" id="view-finance">
+                    <!-- STAR CASE BRIEF BANNER -->
+                    <div class="star-brief-card" id="finance-star-brief">
+                        <div class="star-brief-header">
+                            <div class="star-brief-title-wrapper">
+                                <span class="star-badge">STAR Case Study</span>
+                                <h3>Investment Portfolio: Asset Risk & Volatility Simulation Brief</h3>
+                            </div>
+                            <svg class="star-brief-toggle-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="star-brief-body">
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-coral);">S - Situation</span>
+                                <p class="star-col-desc">Unbalanced asset holdings left investment funds highly exposed to market shocks and excessive systematic risk during corrections.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: hsl(35, 90%, 60%);">T - Task</span>
+                                <p class="star-col-desc">Calculate rolling Standard Deviation (volatility) and construct asset allocation models to optimize risk-adjusted returns (Sharpe Ratio).</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-primary);">A - Action</span>
+                                <p class="star-col-desc">Programmed historical asset prices, computed SMA indicator crossovers, and generated a 40-point dynamic risk-return scatter frontier in JS.</p>
+                            </div>
+                            <div class="star-col">
+                                <span class="star-col-title" style="--accent-color: var(--accent-teal);">R - Result</span>
+                                <p class="star-col-desc">Identified the optimal Sharpe allocation (40% Tech / 45% Energy / 15% Crypto) offering defensive diversification protections.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-panel" style="gap: 32px;">
+                        <div class="filter-group" style="flex-grow: 1;">
+                            <label>Tech Allocation (TECH_GIANT)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="finance-tech-slider" min="0" max="100" value="40" step="5">
+                                </div>
+                                <span class="slider-val" id="finance-tech-val">40%</span>
+                            </div>
+                        </div>
+                        <div class="filter-group" style="flex-grow: 1;">
+                            <label>Utility Core (ENERGY_CORP)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="finance-energy-slider" min="0" max="100" value="40" step="5">
+                                </div>
+                                <span class="slider-val" id="finance-energy-val">40%</span>
+                            </div>
+                        </div>
+                        <div class="filter-group" style="flex-grow: 1;">
+                            <label>High Volatility (CRYPTO_INDEX)</label>
+                            <div class="slider-container">
+                                <div class="slider-wrapper">
+                                    <input type="range" id="finance-crypto-slider" min="0" max="100" value="20" step="5">
+                                </div>
+                                <span class="slider-val" id="finance-crypto-val">20%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert-panel" id="finance-allocation-warning" style="display:none;">
+                        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span>Warning: Asset allocations must sum to exactly **100%**! Current sum: <strong id="finance-allocation-sum-label">100%</strong>. Adjusting allocations to balance the portfolio...</span>
+                    </div>
+
+                    <!-- Portfolio KPIs -->
+                    <div class="dashboard-grid">
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-primary)" data-tooltip="Compound annual growth expectation, weighted across active asset configurations.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Annualized Return (Exp) <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-primary)"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-return">0.00%</div>
+                            <div class="kpi-subtext">Based on drift estimates</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-coral)" data-tooltip="Expected standard deviation of annual returns, representing market variance and uncertainty.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Portfolio Volatility (SD) <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-coral)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-vol">0.00%</div>
+                            <div class="kpi-subtext">Annualized Standard Dev</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-teal)" data-tooltip="Sharpe Ratio: Evaluates excess return per unit of volatility: (Return - 4% risk-free rate) / Volatility. Targets &gt; 1.0.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Sharpe Performance Ratio <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-teal)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-sharpe">0.00</div>
+                            <div class="kpi-subtext">Assuming Risk-Free Rate = 4.0%</div>
+                        </div>
+                        <div class="kpi-card" style="--accent-gradient: var(--accent-secondary)" data-tooltip="Overall risk rating determined by annualized portfolio standard deviation brackets.">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Aggregate Risk Profile <span class="info-icon">i</span></span>
+                                <div class="kpi-icon-wrapper" style="--accent-color: var(--accent-secondary)"><svg viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-fin-risk">Moderate</div>
+                            <div class="kpi-subtext">Asset weight allocation based</div>
+                        </div>
+                    </div>
+
+                    <!-- Market layouts -->
+                    <div class="dashboard-layout-main">
+                        <div class="dashboard-charts-panel">
+                            <!-- Stock Trend Card -->
+                            <div class="chart-card" style="height: 380px;">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Stock Price Performance Analysis & Moving Averages (SMA)</span>
+                                    <select id="finance-asset-selector" class="filter-select" style="min-width: 140px; padding: 4px 10px;">
+                                        <option value="TECH_GIANT">TECH_GIANT Price</option>
+                                        <option value="ENERGY_CORP">ENERGY_CORP Price</option>
+                                        <option value="CRYPTO_INDEX">CRYPTO_INDEX Price</option>
+                                    </select>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="finance-stock-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="chart-card" style="height: 380px;">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title">Simulated Risk-Reward Allocation Frontier Matrix</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="finance-frontier-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="insights-sidebar">
+                            <div class="insights-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 22v-6M9 12l3-3 3 3M4 16l4-4 4 4 4-4 4 4"></path></svg>
+                                <h3>Market Risk Analyst Memo</h3>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-primary)">
+                                <h4 class="insight-point-title">SMA Trend Analysis</h4>
+                                <p class="insight-point-desc">By selecting assets above, we visualize 20-day (SMA20) and 50-day (SMA50) trend lines. Clear crossovers (e.g. SMA20 passing SMA50) indicate tactical trade thresholds.</p>
+                            </div>
+                            
+                            <div class="insight-point" style="--accent-color: var(--accent-coral)">
+                                <h4 class="insight-point-title">Diversification Protection</h4>
+                                <p class="insight-point-desc">Although `CRYPTO_INDEX` offers high returns, allocating over 30% generates outsized portfolio volatility. Allocating 40% to stable `ENERGY_CORP` cushions extreme market pullbacks.</p>
+                            </div>
+
+                            <div class="insight-point" style="--accent-color: var(--accent-teal)">
+                                <h4 class="insight-point-title">Optimal Sharpe Simulation</h4>
+                                <p class="insight-point-desc">Our risk-reward scatter matrix shows simulated allocations. The portfolio reaches an optimal Sharpe Ratio near **40% Tech / 45% Energy / 15% Crypto**, maximizing return while minimizing variance.</p>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- 🛠️ CSV EDA PLAYGROUND VIEW -->
+                <section class="viewport-tab" id="view-sandbox">
+                    <div class="sandbox-arena">
+                        
+                        <!-- Left Panel: Uploader & Variable Statistics -->
+                        <div class="upload-card">
+                            <h3>Upload CSV Dataset</h3>
+                            <div class="dropzone-box" id="csv-dropzone">
+                                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <p>Drag and drop local CSV file here or click to browse</p>
+                                <span>Supports up to 5MB sheet tables</span>
+                                <input type="file" id="csv-file-selector" accept=".csv" style="display:none;">
+                            </div>
+
+                            <div class="filter-group" style="margin-top: 8px;">
+                                <label for="sandbox-sample-selector">Or Load Sample Case Study</label>
+                                <select id="sandbox-sample-selector" class="filter-select">
+                                    <option value="">-- Choose Sample Sheet --</option>
+                                    <option value="business_ops">Business Operations & Profit Leakage</option>
+                                    <option value="hr_attrition">HR Analytics Attrition logs</option>
+                                    <option value="real_estate">Real Estate Pricing Index</option>
+                                </select>
+                            </div>
+
+                            <div class="chart-builder-controls" id="chart-builder-panel" style="display:none; border-top: 1px solid var(--border-color); padding-top: 16px;">
+                                <h4 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Visual Chart Builder</h4>
+                                
+                                <div class="filter-group">
+                                    <label for="sb-chart-type">Visualization Style</label>
+                                    <select id="sb-chart-type" class="filter-select">
+                                        <option value="bar">Vertical Bar Chart</option>
+                                        <option value="line">Trend Line Chart</option>
+                                        <option value="scatter">Bivariate Scatter Matrix</option>
+                                        <option value="pie">Proportional Pie Chart</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group" style="margin-top: 8px;">
+                                    <label for="sb-axis-x">X-Axis Column (Dimension)</label>
+                                    <select id="sb-axis-x" class="filter-select"></select>
+                                </div>
+                                <div class="filter-group" style="margin-top: 8px;">
+                                    <label for="sb-axis-y">Y-Axis Column (Value)</label>
+                                    <select id="sb-axis-y" class="filter-select"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Descriptive Stats & Grid Data -->
+                        <div class="sandbox-table-panel">
+                            
+                            <!-- Stat Summaries Cards (Populated Dynamically) -->
+                            <div class="dashboard-grid" id="sandbox-stat-cards" style="display:none;">
+                                <!-- stats will draw in JS -->
+                            </div>
+
+                            <!-- Sandbox Chart Display Container -->
+                            <div class="chart-card" id="sandbox-chart-card" style="display:none; height: 350px;">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title" id="sandbox-chart-title">Dynamic Visualization Output</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="sandbox-render-canvas"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Table Container -->
+                            <div class="table-card" id="sandbox-table-card" style="display:none;">
+                                <div class="chart-card-header" style="margin-bottom: 12px;">
+                                    <span class="chart-card-title">Parsed Data Table View</span>
+                                    <div class="search-bar-wrapper" style="width: 220px; padding: 4px 12px;">
+                                        <input type="text" placeholder="Search rows..." id="sandbox-table-search">
+                                    </div>
+                                </div>
+                                <div class="table-wrapper">
+                                    <table class="custom-table" id="sandbox-table-id">
+                                        <thead>
+                                            <!-- Dynamically populated in app-sandbox.js -->
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamically populated in app-sandbox.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="pagination-controls">
+                                    <span class="pagination-info" id="sandbox-pagination-info">Showing rows 0-0 of 0</span>
+                                    <div class="pagination-buttons">
+                                        <button class="btn-icon" id="sandbox-prev-btn" disabled>
+                                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                        </button>
+                                        <button class="btn-icon" id="sandbox-next-btn" disabled>
+                                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Correlation / Narrative Card -->
+                            <div class="table-card" id="sandbox-narrative-card" style="display:none;">
+                                <h3>Data Analyst Automated Narrative Engine</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-top: 8px;" id="sandbox-narrative-text">Select quantitative dimensions and numerical attributes above to generate automated diagnostic correlations and statistical insights...</p>
+                            </div>
+
+                            <!-- Default Sandbox Blank Slate -->
+                            <div class="table-card" id="sandbox-blank-slate" style="text-align: center; padding: 64px 32px;">
+                                <div style="width: 64px; height: 64px; border-radius: 50%; background-color: var(--bg-tertiary); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); margin-bottom: 16px;">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                </div>
+                                <h3 style="margin-bottom: 8px;">Business Operations & Performance Analysis</h3>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 24px;">Drop a corporate `.csv` sheet, or **select the "Business Operations & Profit Leakage" case study** in the dropdown to load live corporate transaction columns (Sales, Profit, Quantity, Discount, Shipping Cost) and test your analyst skills.</p>
+                                <button class="btn btn-primary" id="btn-load-demo-realestate" style="background: linear-gradient(135deg, var(--accent-teal), var(--accent-primary)); box-shadow: 0 4px 15px rgba(var(--accent-teal-rgb), 0.3);">Load Business Operations Demo</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ✉ CONTACT & CONSULTATION VIEW -->
+                <section class="viewport-tab" id="view-contact">
+                    <div class="profile-hero" style="background: linear-gradient(135deg, rgba(var(--accent-secondary-rgb), 0.08), rgba(var(--accent-coral-rgb), 0.04));">
+                        <div class="hero-content">
+                            <span class="hero-subtitle">Engage Analyst Hub</span>
+                            <h2 class="hero-title">Schedule a <span>Data Consultation</span></h2>
+                            <p class="hero-desc">Submit your project requirements below, and our engineering partners will review your data schemas and prepare a diagnostic brief within 24 hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-layout-main">
+                        <div class="dashboard-charts-panel">
+                            <div class="table-card" style="position: relative;">
+                                <h3>Project Brief & Ingest Parameters</h3>
+                                <form id="consultation-form-id" class="contact-form" style="margin-top: 16px; display: flex; flex-direction: column; gap: 16px;">
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                        <div class="filter-group">
+                                            <label for="contact-name">Full Name</label>
+                                            <input type="text" id="contact-name" class="filter-select" style="cursor: text; min-width: 100%;" placeholder="e.g. John Doe" required>
+                                        </div>
+                                        <div class="filter-group">
+                                            <label for="contact-email">Corporate Email</label>
+                                            <input type="email" id="contact-email" class="filter-select" style="cursor: text; min-width: 100%;" placeholder="e.g. john@company.com" required>
+                                        </div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                        <div class="filter-group">
+                                            <label for="contact-company">Company Name</label>
+                                            <input type="text" id="contact-company" class="filter-select" style="cursor: text; min-width: 100%;" placeholder="e.g. Stripe Inc." required>
+                                        </div>
+                                        <div class="filter-group">
+                                            <label for="contact-service">Consultation Focus</label>
+                                            <select id="contact-service" class="filter-select" style="min-width: 100%;">
+                                                <option value="BI">Customer RFM & BI Dashboards</option>
+                                                <option value="SaaS">SaaS Cohort Payback Solvers</option>
+                                                <option value="Risk">Market Risk & Asset Frontiers</option>
+                                                <option value="Custom">Custom Data Ingestion Sandboxes</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="filter-group">
+                                        <label>Project Budget Target</label>
+                                        <div class="slider-container" style="background-color: var(--bg-primary); border: 1px solid var(--border-color); padding: 12px 18px; border-radius: var(--radius-md);">
+                                            <div class="slider-wrapper">
+                                                <input type="range" id="contact-budget-slider" min="5000" max="50000" value="15000" step="2500">
+                                            </div>
+                                            <span class="slider-val" id="contact-budget-val" style="min-width: 80px;">$15,000</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="filter-group">
+                                        <label for="contact-brief">Brief Scope of Inquiry</label>
+                                        <textarea id="contact-brief" class="filter-select" style="cursor: text; min-width: 100%; height: 100px; resize: none; padding: 10px 14px;" placeholder="Describe your data warehouse structure, current marketing waste issues, or dashboard analytics goals..." required></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 12px; font-size: 0.95rem; font-weight:700; width: 100%; margin-top: 8px;">
+                                        Submit Consultation Request
+                                    </button>
+                                </form>
+
+                                <!-- Form Submission Success Glassmorphic Overlay -->
+                                <div id="form-success-overlay" class="success-overlay" style="display: none;">
+                                    <div class="success-card">
+                                        <div class="success-icon-wrapper">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        </div>
+                                        <h3>Request Received Successfully!</h3>
+                                        <p>Our analytics partners are already reviewing your project request. Here is what happens next:</p>
+                                        <ul class="success-checklist">
+                                            <li>
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                <span>Auto-generating dynamic sandbox credentials (sent via email)</span>
+                                            </li>
+                                            <li>
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                <span>Scheduling discovery call inside your dashboard calendar</span>
+                                            </li>
+                                            <li>
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                <span>Drafting preliminary architectural data brief in 24 hours</span>
+                                            </li>
+                                        </ul>
+                                        <button class="btn btn-primary" id="btn-close-success" style="padding: 8px 24px; font-size: 0.85rem;">Return to Dashboard</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="insights-sidebar" style="justify-content: space-between;">
+                            <div>
+                                <div class="insights-header" style="margin-bottom: 12px;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                    <h3>Engagement Details</h3>
+                                </div>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+                                    Analyst Hub is a partner-led data consulting firm. We work selectively with high-growth SaaS, retail, and hedge funds to engineer data pipelines and custom BI infrastructure.
+                                </p>
+                                <div class="insight-point" style="--accent-color: var(--accent-primary); margin-bottom: 12px;">
+                                    <h4 class="insight-point-title">Offices & Locations</h4>
+                                    <p class="insight-point-desc">Remote-first globally | Partners located in San Francisco, London, and Munich.</p>
+                                </div>
+                                <div class="insight-point" style="--accent-color: var(--accent-teal);">
+                                    <h4 class="insight-point-title">Secure Data Pipeline</h4>
+                                    <p class="insight-point-desc">All client interactions comply with HIPAA, SOC2 Type II, and GDPR standard protocols.</p>
+                                </div>
+                            </div>
+                            <div style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 16px; font-size: 0.72rem; color: var(--text-muted); text-align: center;">
+                                © 2026 Analyst Hub Consulting Group LLC. All Rights Reserved.
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Application Script Logic -->
+    <script src="data.js?v=1.0.1"></script>
+    <script src="app-common.js?v=1.0.1"></script>
+    <script type="module" src="app-home.js?v=1.0.1"></script>
+    <script type="module" src="app-retail.js?v=1.0.1"></script>
+    <script type="module" src="app-product.js?v=1.0.1"></script>
+    <script type="module" src="app-finance.js?v=1.0.1"></script>
+    <script type="module" src="app-sandbox.js?v=1.0.1"></script>
+</body>
+</html>

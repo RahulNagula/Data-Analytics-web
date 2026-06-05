@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <script>window.location.replace("index.html#sandbox");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Exploratory Data Sandbox | Analyst Tool</title>
+    <meta name="description" content="Ingest external CSV tables, run instant statistical evaluations, and draw visual bivariate plots.">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN for stunning animations and layouts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">D</div>
+                    <div class="logo-text">
+                        <h1>Analyst Hub</h1>
+                        <p>Portfolio Dashboard</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-container">
+                    <ul class="nav-links">
+                        <li class="nav-item" id="nav-home">
+                            <a href="index.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                <span>Overview Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-retail">
+                            <a href="retail.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                <span>Retail RFM Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-product">
+                            <a href="product.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <span>Product Cohorts</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="nav-finance">
+                            <a href="finance.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Financial Analysis</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active" id="nav-sandbox">
+                            <a href="sandbox.html" class="nav-link">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span>CSV EDA Sandbox</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span class="theme-toggle-label">Dark Theme</span>
+                    <label class="theme-switch" for="theme-toggle-btn">
+                        <input type="checkbox" id="theme-toggle-btn" checked>
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="user-profile-badge">
+                    <div class="user-avatar">DA</div>
+                    <div class="user-info">
+                        <h4>Aspiring Analyst</h4>
+                        <p>SQL & Python Focus</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW CONTENT FRAME -->
+        <main class="main-content">
+            
+            <!-- Top Status Bar -->
+            <header class="top-nav">
+                <div class="search-bar-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Explore portfolio components..." id="portfolio-search-id" disabled style="opacity: 0.5; cursor: not-allowed;">
+                </div>
+                
+                <div class="top-metrics-container">
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator"></div>
+                        <span class="top-metric-text">Python, SQL, R</span>
+                        <span class="top-metric-label">Analyst Stack</span>
+                    </div>
+                    <div class="top-metric-card">
+                        <div class="top-metric-indicator" style="background-color: var(--accent-secondary); box-shadow: 0 0 8px var(--accent-secondary);"></div>
+                        <span class="top-metric-text" id="active-cases-count">3 Live Cases</span>
+                        <span class="top-metric-label">Interactive Studies</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Interactive Workspace Viewports -->
+            <div class="viewport-container">
+
+                <!-- 🛠️ CSV EDA PLAYGROUND VIEW -->
+                <section class="viewport-tab active" id="view-sandbox">
+                    <div class="sandbox-arena">
+                        
+                        <!-- Left Panel: Uploader & Variable Statistics -->
+                        <div class="upload-card">
+                            <h3>Upload CSV Dataset</h3>
+                            <div class="dropzone-box" id="csv-dropzone">
+                                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <p>Drag and drop local CSV file here or click to browse</p>
+                                <span>Supports up to 5MB sheet tables</span>
+                                <input type="file" id="csv-file-selector" accept=".csv" style="display:none;">
+                            </div>
+
+                            <div class="filter-group" style="margin-top: 8px;">
+                                <label for="sandbox-sample-selector">Or Load Sample Case Study</label>
+                                <select id="sandbox-sample-selector" class="filter-select">
+                                    <option value="">-- Choose Sample Sheet --</option>
+                                    <option value="business_ops">Business Operations & Profit Leakage</option>
+                                    <option value="hr_attrition">HR Analytics Attrition logs</option>
+                                    <option value="real_estate">Real Estate Pricing Index</option>
+                                </select>
+                            </div>
+
+                            <div class="chart-builder-controls" id="chart-builder-panel" style="display:none; border-top: 1px solid var(--border-color); padding-top: 16px;">
+                                <h4 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Visual Chart Builder</h4>
+                                
+                                <div class="filter-group">
+                                    <label for="sb-chart-type">Visualization Style</label>
+                                    <select id="sb-chart-type" class="filter-select">
+                                        <option value="bar">Vertical Bar Chart</option>
+                                        <option value="line">Trend Line Chart</option>
+                                        <option value="scatter">Bivariate Scatter Matrix</option>
+                                        <option value="pie">Proportional Pie Chart</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group" style="margin-top: 8px;">
+                                    <label for="sb-axis-x">X-Axis Column (Dimension)</label>
+                                    <select id="sb-axis-x" class="filter-select"></select>
+                                </div>
+                                <div class="filter-group" style="margin-top: 8px;">
+                                    <label for="sb-axis-y">Y-Axis Column (Value)</label>
+                                    <select id="sb-axis-y" class="filter-select"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Descriptive Stats & Grid Data -->
+                        <div class="sandbox-table-panel">
+                            
+                            <!-- Stat Summaries Cards (Populated Dynamically) -->
+                            <div class="dashboard-grid" id="sandbox-stat-cards" style="display:none;">
+                                <!-- stats will draw in JS -->
+                            </div>
+
+                            <!-- Sandbox Chart Display Container -->
+                            <div class="chart-card" id="sandbox-chart-card" style="display:none; height: 350px;">
+                                <div class="chart-card-header">
+                                    <span class="chart-card-title" id="sandbox-chart-title">Dynamic Visualization Output</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="sandbox-render-canvas"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Table Container -->
+                            <div class="table-card" id="sandbox-table-card" style="display:none;">
+                                <div class="chart-card-header" style="margin-bottom: 12px;">
+                                    <span class="chart-card-title">Parsed Data Table View</span>
+                                    <div class="search-bar-wrapper" style="width: 220px; padding: 4px 12px;">
+                                        <input type="text" placeholder="Search rows..." id="sandbox-table-search">
+                                    </div>
+                                </div>
+                                <div class="table-wrapper">
+                                    <table class="custom-table" id="sandbox-table-id">
+                                        <thead>
+                                            <!-- Dynamically populated in app-sandbox.js -->
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamically populated in app-sandbox.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="pagination-controls">
+                                    <span class="pagination-info" id="sandbox-pagination-info">Showing rows 0-0 of 0</span>
+                                    <div class="pagination-buttons">
+                                        <button class="btn-icon" id="sandbox-prev-btn" disabled>
+                                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                        </button>
+                                        <button class="btn-icon" id="sandbox-next-btn" disabled>
+                                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Correlation / Narrative Card -->
+                            <div class="table-card" id="sandbox-narrative-card" style="display:none;">
+                                <h3>Data Analyst Automated Narrative Engine</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-top: 8px;" id="sandbox-narrative-text">Select quantitative dimensions and numerical attributes above to generate automated diagnostic correlations and statistical insights...</p>
+                            </div>
+
+                            <!-- Default Sandbox Blank Slate -->
+                            <div class="table-card" id="sandbox-blank-slate" style="text-align: center; padding: 64px 32px;">
+                                <div style="width: 64px; height: 64px; border-radius: 50%; background-color: var(--bg-tertiary); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); margin-bottom: 16px;">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                </div>
+                                <h3 style="margin-bottom: 8px;">Business Operations & Performance Analysis</h3>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 24px;">Drop a corporate `.csv` sheet, or **select the "Business Operations & Profit Leakage" case study** in the dropdown to load live corporate transaction columns (Sales, Profit, Quantity, Discount, Shipping Cost) and test your analyst skills.</p>
+                                <button class="btn btn-primary" id="btn-load-demo-realestate" style="background: linear-gradient(135deg, var(--accent-teal), var(--accent-primary)); box-shadow: 0 4px 15px rgba(var(--accent-teal-rgb), 0.3);">Load Business Operations Demo</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Application Script Logic -->
+    <script src="data.js"></script>
+    <script src="app-common.js"></script>
+    <script src="app-sandbox.js"></script>
+</body>
+</html>
